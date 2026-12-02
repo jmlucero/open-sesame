@@ -139,6 +139,22 @@ fs.writeFileSync(path.join(TMP, 'tile.html'), `<!doctype html><meta charset="utf
 await tp.goto(`file://${path.join(TMP, 'tile.html')}`);
 await tp.screenshot({ path: path.join(STORE, 'promo-small-440x280.png') });
 fs.copyFileSync(path.join(ROOT, 'icons/icon128.png'), path.join(STORE, 'icon-128.png'));
+
+const marquee = await browser.newContext({ viewport: { width: 1400, height: 560 } });
+const mp = await marquee.newPage();
+fs.writeFileSync(path.join(TMP, 'marquee.html'), `<!doctype html><meta charset="utf-8"><style>
+  *{margin:0;box-sizing:border-box} body{width:1400px;height:560px;background:#eef0f3;display:flex;align-items:center;
+  justify-content:space-between;padding:0 120px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;color:#1f1f1f}
+  .txt img{width:88px;height:88px} h1{margin-top:26px;font-size:56px;font-weight:700;letter-spacing:-.025em}
+  p{margin-top:12px;font-size:25px;color:#55555b;line-height:1.35}
+  .shot{width:400px;margin-top:150px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 50px rgba(20,30,50,.18)}
+</style><div class="txt"><img src="file://${path.join(ROOT, 'icons/icon128.png')}"><h1>Open Sesame</h1>
+<p>Your Google Meet opens one minute<br>before every meeting. No sign-in.</p></div>
+<img class="shot" src="file://${path.join(OUT, 'popup.png')}">`);
+await mp.goto(`file://${path.join(TMP, 'marquee.html')}`);
+await mp.waitForTimeout(300);
+await mp.screenshot({ path: path.join(STORE, 'promo-marquee-1400x560.png') });
 await browser.close();
 
 // Trim the blank first frames, then a two-pass palette GIF.
