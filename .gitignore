@@ -24,3 +24,6 @@ playwright-report/
 
 # Chrome Web Store packages
 dist/
+
+# Local publishing guide (Spanish, personal)
+store/GUIA-PUBLICAR.html
