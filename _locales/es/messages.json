@@ -1,0 +1,179 @@
+{
+  "extName": {
+    "message": "Ábrete Sésamo"
+  },
+  "extDescription": {
+    "message": "Lee tu Google Calendar y abre el Meet (o Zoom) en una pestaña nueva un minuto antes de cada reunión."
+  },
+  "refreshTitle": {
+    "message": "Releer el calendario ahora"
+  },
+  "settingsTitle": {
+    "message": "Configuración"
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "fixSettings": {
+    "message": "Revisar la configuración"
+  },
+  "emptyList": {
+    "message": "No hay reuniones con videollamada en las próximas $1 horas."
+  },
+  "statusError": {
+    "message": "No se pudo leer el calendario"
+  },
+  "statusIdle": {
+    "message": "Todavía no se leyó el calendario"
+  },
+  "statusOk": {
+    "message": "Conectado · leído a las $1 · $2"
+  },
+  "meetingsOne": {
+    "message": "1 reunión"
+  },
+  "meetingsMany": {
+    "message": "$1 reuniones"
+  },
+  "videoMeetingsOne": {
+    "message": "1 reunión con videollamada"
+  },
+  "videoMeetingsMany": {
+    "message": "$1 reuniones con videollamada"
+  },
+  "skipped": {
+    "message": "$1 sin leer"
+  },
+  "reading": {
+    "message": "Leyendo el calendario…"
+  },
+  "opensNow": {
+    "message": "Se abre ahora"
+  },
+  "opensInMin": {
+    "message": "Se abre en $1 min"
+  },
+  "opensInH": {
+    "message": "Se abre en $1 h"
+  },
+  "opensInHMin": {
+    "message": "Se abre en $1 h $2 min"
+  },
+  "today": {
+    "message": "Hoy"
+  },
+  "tomorrow": {
+    "message": "Mañana"
+  },
+  "todayLower": {
+    "message": "hoy"
+  },
+  "tomorrowLower": {
+    "message": "mañana"
+  },
+  "untitled": {
+    "message": "(sin título)"
+  },
+  "optionsTitle": {
+    "message": "Ábrete Sésamo · Configuración"
+  },
+  "optionsLead": {
+    "message": "Un minuto antes de cada reunión, abre el Meet en una pestaña nueva."
+  },
+  "calendarHeading": {
+    "message": "Tu calendario"
+  },
+  "icsLabel": {
+    "message": "Dirección secreta en formato iCal"
+  },
+  "icsHint": {
+    "message": "En Google Calendar: Configuración, elegí tu calendario, bajá hasta <em>Integrar calendario</em> y copiá la <strong>Dirección secreta en formato iCal</strong> (no la pública). Es como una contraseña de solo lectura: no la compartas. Si tenés varios calendarios, poné una dirección por línea."
+  },
+  "connect": {
+    "message": "Conectar calendario"
+  },
+  "testing": {
+    "message": "Probando…"
+  },
+  "checking": {
+    "message": "Probando la dirección…"
+  },
+  "missingTitle": {
+    "message": "Falta la dirección"
+  },
+  "missingDetail": {
+    "message": "Pegá la dirección secreta en formato iCal de tu Google Calendar."
+  },
+  "works": {
+    "message": "Funciona"
+  },
+  "broken": {
+    "message": "No funciona"
+  },
+  "worksNone": {
+    "message": "Leí tu calendario, pero no hay reuniones con videollamada en las próximas $1 horas."
+  },
+  "worksSome": {
+    "message": "$1 en las próximas $2 horas. La próxima: $3, $4 a las $5."
+  },
+  "cantTest": {
+    "message": "No se pudo probar la dirección."
+  },
+  "timingHeading": {
+    "message": "Tiempos"
+  },
+  "leadLabel": {
+    "message": "Abrir esta cantidad de minutos antes"
+  },
+  "lookaheadLabel": {
+    "message": "Mirar hacia adelante (horas)"
+  },
+  "refreshLabel": {
+    "message": "Releer el calendario cada (minutos)"
+  },
+  "whatHeading": {
+    "message": "Qué abrir"
+  },
+  "howHeading": {
+    "message": "Cómo abrir"
+  },
+  "activateLabel": {
+    "message": "Dejar la pestaña nueva a la vista"
+  },
+  "focusLabel": {
+    "message": "Traer Chrome al frente"
+  },
+  "notifyLabel": {
+    "message": "Mostrar un aviso del sistema"
+  },
+  "accountLabel": {
+    "message": "Cuenta de Google para entrar a Meet"
+  },
+  "optional": {
+    "message": "opcional"
+  },
+  "accountPlaceholder": {
+    "message": "la del calendario"
+  },
+  "saved": {
+    "message": "Cambios guardados"
+  },
+  "errMissing": {
+    "message": "Falta la dirección del calendario. Abrí Configuración y pegá la \"Dirección secreta en formato iCal\" de Google Calendar."
+  },
+  "errFetch": {
+    "message": "No se pudo leer el calendario: $1"
+  },
+  "errPublic": {
+    "message": "Pegaste la \"dirección pública\" del calendario, que solo sirve si el calendario es público. Copiá la \"Dirección secreta en formato iCal\" (más abajo, en Integrar calendario)."
+  },
+  "err404": {
+    "message": "Google no encuentra esa dirección del calendario (error 404). Volvé a copiar la \"Dirección secreta en formato iCal\" completa; si la regeneraste, la vieja deja de andar."
+  },
+  "errHttp": {
+    "message": "El calendario respondió con el error HTTP $1."
+  },
+  "notifyTitle": {
+    "message": "Empieza tu reunión"
+  }
+}

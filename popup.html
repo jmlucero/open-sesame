@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title data-i18n="extName">Open Sesame</title>
+  </head>
+  <body>
+    <header>
+      <h1 data-i18n="extName">Open Sesame</h1>
+      <div class="tools">
+        <button id="refresh" class="icon-btn" data-i18n-title="refreshTitle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v5h-5" /></svg>
+        </button>
+        <button id="options" class="icon-btn" data-i18n-title="settingsTitle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <p id="status" class="status"><span class="dot"></span><span id="status-text" data-i18n="loading">Loading…</span></p>
+
+    <div id="error" class="error-box" hidden>
+      <p id="error-text"></p>
+      <button id="fix" class="link-btn" data-i18n="fixSettings">Review settings</button>
+    </div>
+
+    <section id="next" class="next" hidden>
+      <p class="next-when" id="next-when"></p>
+      <p class="next-title" id="next-title"></p>
+      <p class="next-meta" id="next-meta"></p>
+    </section>
+
+    <section id="later"></section>
+
+    <p id="empty" class="empty" hidden></p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

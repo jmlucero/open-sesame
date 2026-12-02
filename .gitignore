@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node (only if you add tooling later)
+node_modules/
+npm-debug.log*
+
+# Packaged extension
+*.zip
+*.crx
+*.pem
+
+# Tests
+test-results/
+playwright-report/
+
+# Secret calendar address for local testing (never commit)
+.ics-url

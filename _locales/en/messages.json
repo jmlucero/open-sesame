@@ -1,0 +1,179 @@
+{
+  "extName": {
+    "message": "Open Sesame"
+  },
+  "extDescription": {
+    "message": "Reads your Google Calendar and opens the Meet (or Zoom) link in a new tab one minute before each meeting."
+  },
+  "refreshTitle": {
+    "message": "Check the calendar now"
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "fixSettings": {
+    "message": "Review settings"
+  },
+  "emptyList": {
+    "message": "No video meetings in the next $1 hours."
+  },
+  "statusError": {
+    "message": "Couldn't read the calendar"
+  },
+  "statusIdle": {
+    "message": "The calendar hasn't been read yet"
+  },
+  "statusOk": {
+    "message": "Connected · checked at $1 · $2"
+  },
+  "meetingsOne": {
+    "message": "1 meeting"
+  },
+  "meetingsMany": {
+    "message": "$1 meetings"
+  },
+  "videoMeetingsOne": {
+    "message": "1 video meeting"
+  },
+  "videoMeetingsMany": {
+    "message": "$1 video meetings"
+  },
+  "skipped": {
+    "message": "$1 unreadable"
+  },
+  "reading": {
+    "message": "Reading the calendar…"
+  },
+  "opensNow": {
+    "message": "Opens now"
+  },
+  "opensInMin": {
+    "message": "Opens in $1 min"
+  },
+  "opensInH": {
+    "message": "Opens in $1 h"
+  },
+  "opensInHMin": {
+    "message": "Opens in $1 h $2 min"
+  },
+  "today": {
+    "message": "Today"
+  },
+  "tomorrow": {
+    "message": "Tomorrow"
+  },
+  "todayLower": {
+    "message": "today"
+  },
+  "tomorrowLower": {
+    "message": "tomorrow"
+  },
+  "untitled": {
+    "message": "(no title)"
+  },
+  "optionsTitle": {
+    "message": "Open Sesame · Settings"
+  },
+  "optionsLead": {
+    "message": "One minute before each meeting, it opens the Meet in a new tab."
+  },
+  "calendarHeading": {
+    "message": "Your calendar"
+  },
+  "icsLabel": {
+    "message": "Secret address in iCal format"
+  },
+  "icsHint": {
+    "message": "In Google Calendar: Settings, pick your calendar, scroll down to <em>Integrate calendar</em> and copy the <strong>Secret address in iCal format</strong> (not the public one). It works like a read-only password: don't share it. For several calendars, put one address per line."
+  },
+  "connect": {
+    "message": "Connect calendar"
+  },
+  "testing": {
+    "message": "Testing…"
+  },
+  "checking": {
+    "message": "Testing the address…"
+  },
+  "missingTitle": {
+    "message": "Address missing"
+  },
+  "missingDetail": {
+    "message": "Paste your Google Calendar's secret address in iCal format."
+  },
+  "works": {
+    "message": "It works"
+  },
+  "broken": {
+    "message": "It doesn't work"
+  },
+  "worksNone": {
+    "message": "I read your calendar, but there are no video meetings in the next $1 hours."
+  },
+  "worksSome": {
+    "message": "$1 in the next $2 hours. Next up: $3, $4 at $5."
+  },
+  "cantTest": {
+    "message": "Couldn't test the address."
+  },
+  "timingHeading": {
+    "message": "Timing"
+  },
+  "leadLabel": {
+    "message": "Open this many minutes before"
+  },
+  "lookaheadLabel": {
+    "message": "Look ahead (hours)"
+  },
+  "refreshLabel": {
+    "message": "Re-read the calendar every (minutes)"
+  },
+  "whatHeading": {
+    "message": "What to open"
+  },
+  "howHeading": {
+    "message": "How to open"
+  },
+  "activateLabel": {
+    "message": "Keep the new tab in front"
+  },
+  "focusLabel": {
+    "message": "Bring Chrome to the front"
+  },
+  "notifyLabel": {
+    "message": "Show a system notification"
+  },
+  "accountLabel": {
+    "message": "Google account for Meet"
+  },
+  "optional": {
+    "message": "optional"
+  },
+  "accountPlaceholder": {
+    "message": "the calendar's account"
+  },
+  "saved": {
+    "message": "Changes saved"
+  },
+  "errMissing": {
+    "message": "The calendar address is missing. Open Settings and paste your Google Calendar's \"Secret address in iCal format\"."
+  },
+  "errFetch": {
+    "message": "Couldn't read the calendar: $1"
+  },
+  "errPublic": {
+    "message": "You pasted the calendar's \"public address\", which only works if the calendar is public. Copy the \"Secret address in iCal format\" (further down, under Integrate calendar)."
+  },
+  "err404": {
+    "message": "Google can't find that calendar address (error 404). Copy the full \"Secret address in iCal format\" again; if you reset it, the old one stops working."
+  },
+  "errHttp": {
+    "message": "The calendar answered with HTTP error $1."
+  },
+  "notifyTitle": {
+    "message": "Your meeting is starting"
+  }
+}

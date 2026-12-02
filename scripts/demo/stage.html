@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Open Sesame demo stage</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body {
+    background: #eef0f3;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    color: #1f1f1f;
+    -webkit-font-smoothing: antialiased;
+  }
+  .window {
+    position: absolute; left: 40px; top: 28px; width: 880px; height: 544px;
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 40px rgba(20,30,50,.14);
+  }
+  .tabs { height: 40px; background: #e9ebee; display: flex; align-items: flex-end; padding: 0 12px; gap: 4px; }
+  .dots { display: flex; gap: 7px; align-self: center; margin-right: 14px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #c9ccd1; display: block; }
+  .tab {
+    height: 32px; width: 210px; padding: 0 12px; border-radius: 9px 9px 0 0;
+    display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #555;
+    white-space: nowrap; overflow: hidden;
+  }
+  .tab.active { background: #fff; color: #1f1f1f; }
+  .tab .fav { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  .fav.f-doc { background: #7aa7f0; }
+  .fav.f-call { background: #1e8e3e; }
+  #newtab { width: 0; padding: 0; opacity: 0; transition: width .35s ease, padding .35s ease, opacity .25s ease .1s; }
+  #newtab.in { width: 230px; padding: 0 12px; opacity: 1; }
+  .bar { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #ececef; }
+  .url {
+    flex: 1; height: 30px; border-radius: 15px; background: #f1f3f4;
+    display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: #444;
+  }
+  .ext { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; position: relative; }
+  .ext.pressed { background: #e6e8eb; }
+  .ext img { width: 20px; height: 20px; }
+  .ext .badge {
+    position: absolute; right: 0; bottom: 1px; min-width: 14px; height: 14px; padding: 0 3px;
+    border-radius: 7px; background: #1a73e8; color: #fff; font-size: 9.5px; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  .content { position: absolute; top: 84px; left: 0; right: 0; bottom: 0; }
+  .doc { padding: 40px 120px; }
+  .doc h1 { font-size: 26px; font-weight: 650; letter-spacing: -.01em; margin-bottom: 18px; }
+  .line { height: 10px; border-radius: 5px; background: #eceef1; margin: 13px 0; }
+  .call {
+    display: none; height: 100%; background: #f7f8fa;
+    flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  }
+  .call.show { display: flex; animation: fade .35s ease; }
+  .preview {
+    width: 360px; height: 200px; border-radius: 14px; background: #2b2f36;
+    display: grid; place-items: center;
+  }
+  .preview span { width: 76px; height: 76px; border-radius: 50%; background: #6d7a8c; display: block; }
+  .call h2 { font-size: 20px; font-weight: 600; }
+  .call p { font-size: 13.5px; color: #6b6b70; }
+  .popup {
+    position: absolute; top: 76px; right: 12px; width: 300px; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,.12), 0 16px 40px rgba(20,30,50,.18);
+    opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease;
+  }
+  .popup.show { opacity: 1; transform: none; }
+  .popup img { width: 100%; display: block; }
+  .toast {
+    position: absolute; top: 16px; right: 16px; width: 300px; padding: 12px 14px;
+    background: rgba(255,255,255,.97); border-radius: 12px; display: flex; gap: 11px; align-items: flex-start;
+    box-shadow: 0 2px 6px rgba(0,0,0,.1), 0 14px 36px rgba(20,30,50,.18);
+    opacity: 0; transform: translateX(24px); transition: opacity .3s ease, transform .3s ease;
+  }
+  .toast.show { opacity: 1; transform: none; }
+  .toast img { width: 32px; height: 32px; border-radius: 7px; }
+  .toast b { display: block; font-size: 13px; }
+  .toast span { font-size: 12.5px; color: #555; }
+  .cursor { position: absolute; left: 520px; top: 380px; width: 18px; transition: left .8s cubic-bezier(.3,.7,.3,1), top .8s cubic-bezier(.3,.7,.3,1), opacity .3s; z-index: 10; }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="tabs">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tab active" id="doctab"><span class="fav f-doc"></span>Q3 roadmap</div>
+      <div class="tab" id="newtab"><span class="fav f-call"></span>Weekly sync with the design team</div>
+    </div>
+    <div class="bar">
+      <div class="url" id="url">docs.example.com/q3-roadmap</div>
+      <div class="ext" id="ext"><img src="ICON_URL" alt="" /><span class="badge">4</span></div>
+    </div>
+    <div class="content">
+      <div class="doc" id="doc">
+        <h1>Q3 roadmap</h1>
+        <div class="line" style="width:92%"></div><div class="line" style="width:86%"></div>
+        <div class="line" style="width:95%"></div><div class="line" style="width:60%"></div>
+        <div class="line" style="width:0;height:18px;background:none"></div>
+        <div class="line" style="width:88%"></div><div class="line" style="width:93%"></div>
+        <div class="line" style="width:72%"></div>
+      </div>
+      <div class="call" id="call">
+        <div class="preview"><span></span></div>
+        <h2>Weekly sync with the design team</h2>
+        <p>meet.google.com/abc-defg-hij · opened one minute before the start</p>
+      </div>
+    </div>
+    <div class="popup" id="popup"><img id="popupimg" src="POPUP_1MIN" alt="" /></div>
+  </div>
+  <div class="toast" id="toast">
+    <img src="ICON_URL" alt="" />
+    <div><b>Your meeting is starting</b><span>Weekly sync with the design team</span></div>
+  </div>
+  <svg class="cursor" id="cursor" viewBox="0 0 18 26"><path d="M1 1v21l5.5-5.2 3.6 8 3.4-1.5-3.6-7.8H17z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const at = (s, fn) => setTimeout(fn, s * 1000);
+  new Image().src = 'POPUP_NOW';
+  at(0.6, () => { $('cursor').style.left = '886px'; $('cursor').style.top = '98px'; });
+  at(1.5, () => { $('ext').classList.add('pressed'); $('popup').classList.add('show'); });
+  at(1.9, () => { $('cursor').style.left = '470px'; $('cursor').style.top = '360px'; });
+  at(4.4, () => { $('popupimg').src = 'POPUP_NOW'; });
+  at(6.0, () => { $('popup').classList.remove('show'); $('ext').classList.remove('pressed'); $('cursor').style.opacity = 0; });
+  at(6.3, () => {
+    $('newtab').classList.add('in');
+    $('doctab').classList.remove('active');
+    $('newtab').classList.add('active');
+  });
+  at(6.6, () => {
+    $('url').textContent = 'meet.google.com/abc-defg-hij';
+    $('doc').style.display = 'none';
+    $('call').classList.add('show');
+  });
+  at(6.9, () => $('toast').classList.add('show'));
+  at(10.5, () => { window.demoDone = true; });
+</script>
+</body>
+</html>
