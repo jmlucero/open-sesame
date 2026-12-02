@@ -21,3 +21,6 @@ playwright-report/
 
 # Secret calendar address for local testing (never commit)
 .ics-url
+
+# Chrome Web Store packages
+dist/

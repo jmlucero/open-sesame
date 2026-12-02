@@ -101,6 +101,44 @@ await page.goto(`file://${path.join(TMP, 'stage.html')}`);
 await page.waitForFunction(() => window.demoDone === true, null, { timeout: 30000 });
 const video = await page.video().path();
 await rec.close();
+
+// --- 3. Chrome Web Store images (1280x800 screenshots, 440x280 tile) -------
+const STORE = path.join(ROOT, 'store');
+fs.mkdirSync(STORE, { recursive: true });
+const still = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1280 / W });
+const sp = await still.newPage();
+await sp.goto(`file://${path.join(TMP, 'stage.html')}`);
+await sp.waitForTimeout(3300);
+await sp.screenshot({ path: path.join(STORE, 'screenshot-1-countdown.png') });
+await sp.waitForTimeout(4700);
+await sp.screenshot({ path: path.join(STORE, 'screenshot-2-opened.png') });
+
+const card = (headline, img, imgWidth) => `<!doctype html><meta charset="utf-8"><style>
+  *{margin:0;box-sizing:border-box} body{width:960px;height:600px;background:#eef0f3;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:26px;font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;color:#1f1f1f} h1{font-size:26px;font-weight:650;letter-spacing:-.01em}
+  img{width:${imgWidth}px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(20,30,50,.14)}
+</style><h1>${headline}</h1><img src="file://${img}">`;
+const shoot = async (html, file) => {
+  fs.writeFileSync(path.join(TMP, 'card.html'), html);
+  await sp.goto(`file://${path.join(TMP, 'card.html')}`);
+  await sp.waitForTimeout(300);
+  await sp.screenshot({ path: path.join(STORE, file) });
+};
+await shoot(card('It tells you right away if your calendar is connected', path.join(OUT, 'settings.png'), 600),
+  'screenshot-3-connect.png');
+await shoot(card('See which meeting opens next', path.join(OUT, 'popup.png'), 320), 'screenshot-4-popup.png');
+
+const tile = await browser.newContext({ viewport: { width: 440, height: 280 } });
+const tp = await tile.newPage();
+fs.writeFileSync(path.join(TMP, 'tile.html'), `<!doctype html><meta charset="utf-8"><style>
+  *{margin:0} body{width:440px;height:280px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 36px;
+  box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#1f1f1f}
+  img{width:96px;height:96px} h1{font-size:30px;font-weight:700;letter-spacing:-.02em} p{margin-top:6px;font-size:15.5px;color:#55555b;line-height:1.35}
+</style><img src="file://${path.join(ROOT, 'icons/icon128.png')}"><div><h1>Open Sesame</h1><p>Your Google Meet opens<br>one minute before.</p></div>`);
+await tp.goto(`file://${path.join(TMP, 'tile.html')}`);
+await tp.screenshot({ path: path.join(STORE, 'promo-small-440x280.png') });
+fs.copyFileSync(path.join(ROOT, 'icons/icon128.png'), path.join(STORE, 'icon-128.png'));
 await browser.close();
 
 // Trim the blank first frames, then a two-pass palette GIF.
