@@ -102,6 +102,30 @@ await page.waitForFunction(() => window.demoDone === true, null, { timeout: 3000
 const video = await page.video().path();
 await rec.close();
 
+// Sharp 1920x1080 MP4 for YouTube (the store only takes video as a YouTube link):
+// record at 2x (zoomed page), play the scene twice, letterbox 16:10 into 16:9.
+const hd = await browser.newContext({
+  viewport: { width: W * 2, height: H * 2 },
+  recordVideo: { dir: path.join(TMP, 'hd'), size: { width: W * 2, height: H * 2 } },
+});
+// Video recording ignores deviceScaleFactor, so the scene is zoomed instead.
+await hd.addInitScript(() => {
+  document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.zoom = '2'; });
+});
+const hp = await hd.newPage();
+for (let i = 0; i < 2; i++) {
+  await hp.goto(`file://${path.join(TMP, 'stage.html')}`);
+  await hp.waitForFunction(() => window.demoDone === true, null, { timeout: 30000 });
+}
+const hdVideo = await hp.video().path();
+await hd.close();
+fs.mkdirSync(path.join(ROOT, 'store'), { recursive: true });
+const mp4 = path.join(ROOT, 'store', 'promo-video-1920x1080.mp4');
+execFileSync('ffmpeg', ['-y', '-ss', '0.4', '-i', hdVideo, '-vf',
+  'scale=1728:1080:flags=lanczos,pad=1920:1080:(ow-iw)/2:0:color=0xeef0f3,fps=30',
+  '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4], { stdio: 'ignore' });
+console.log('video:', mp4, Math.round(fs.statSync(mp4).size / 1024), 'KB');
+
 // --- 3. Chrome Web Store images (1280x800 screenshots, 440x280 tile) -------
 const STORE = path.join(ROOT, 'store');
 fs.mkdirSync(STORE, { recursive: true });

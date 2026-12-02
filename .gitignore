@@ -27,3 +27,6 @@ dist/
 
 # Local publishing guide (Spanish, personal)
 store/GUIA-PUBLICAR.html
+
+# Promo video lives on YouTube; rebuild with make-demo
+store/*.mp4
