@@ -2,7 +2,7 @@
 // through Selenium (Firefox's own remote protocol lets it open the extension's
 // pages, which Puppeteer can't), serves a sample calendar and checks which
 // tabs open and when.
-// Run: npm run test:firefox  (builds and packs dist/firefox first)
+// Run: npm run test:firefox  (builds the shared package first)
 
 import { Builder } from 'selenium-webdriver';
 import firefox from 'selenium-webdriver/firefox.js';
@@ -13,7 +13,8 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const XPI = fs.readdirSync(path.join(ROOT, 'dist')).filter((f) => /^open_sesame-.*\.zip$/.test(f)).map((f) => path.join(ROOT, 'dist', f))[0];
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')).version;
+const XPI = path.join(ROOT, 'dist', `open-sesame-${VERSION}.zip`); // the same package as Chrome's
 const ADDON_ID = 'open-sesame@jmlucero.github.io';
 const UUID = '0b6f2c1e-5a4d-4e8b-9c3f-1a2b3c4d5e6f'; // fixed so the test knows the extension's URL
 const ME = 'me@example.com';

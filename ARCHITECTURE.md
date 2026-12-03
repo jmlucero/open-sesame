@@ -40,12 +40,13 @@ anywhere else. Alarms only fire while Chrome is running.
 
 ## Chrome and Firefox
 
-One codebase. `manifest.json` is Chrome's and stays untouched;
-`scripts/build-firefox.mjs` copies the extension to `dist/firefox/` with a
-Firefox manifest: an event page (`background.scripts`) instead of a service
-worker, the add-on id `open-sesame@jmlucero.github.io`, minimum Firefox 140
-(142 on Android) and the `data_collection_permissions: none` declaration that
-addons.mozilla.org requires for new extensions.
+One codebase and one package. `manifest.json` carries both browsers' keys:
+Chrome runs `background.service_worker` and ignores the Firefox block; Firefox
+ignores the service worker and runs `background.scripts` as an event page, and
+reads `browser_specific_settings` (add-on id `open-sesame@jmlucero.github.io`,
+Firefox 140+, 142+ on Android, and the `data_collection_permissions: none`
+declaration addons.mozilla.org requires). `scripts/package.sh` builds
+`dist/open-sesame-<version>.zip` for both stores and runs Mozilla's linter on it.
 
 ## Shipping a change
 
@@ -69,6 +70,8 @@ Edit, then reload the extension in `chrome://extensions`. Run
   per meeting.
 - 2026-12-02: English and Spanish UI through Chrome's `_locales`, English as
   the default.
-- 2026-12-03: Firefox build from the same code. Firefox blocks automation from
-  navigating to extension pages, so its test opens them from the browser's
-  privileged side (geckodriver `--allow-system-access`).
+- 2026-12-03: Firefox support with the same code and the same package (1.0.1).
+  Firefox blocks automation from navigating to extension pages, so its test
+  opens them from the browser's privileged side (geckodriver
+  `--allow-system-access`). web-ext crashes on Node 25, so `package.sh` runs it
+  with an older Node from PATH (or `LINT_NODE`).

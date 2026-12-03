@@ -50,9 +50,9 @@ Todavía no está en la Chrome Web Store, así que se instala desde esta carpeta
    el alfiler al lado de Ábrete Sésamo. Su ícono es un reloj blanco sobre un
    cuadrado azul.
 
-**Firefox** (140 o posterior): corré `npm run build:firefox`, abrí
-`about:debugging#/runtime/this-firefox`, tocá **Cargar complemento temporal**
-y elegí `dist/firefox/manifest.json`. Los complementos temporales se borran al
+**Firefox** (140 o posterior): abrí `about:debugging#/runtime/this-firefox`,
+tocá **Cargar complemento temporal** y elegí el `manifest.json` de la misma
+carpeta. Los complementos temporales se borran al
 cerrar Firefox; la instalación permanente llega con la ficha en
 addons.mozilla.org.
 

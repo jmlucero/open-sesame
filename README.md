@@ -48,9 +48,9 @@ folder:
 4. Pin it: click the puzzle piece next to the address bar, then the pin next to
    Open Sesame. Its icon is a white clock on a blue square.
 
-**Firefox** (140 or later): run `npm run build:firefox`, then open
-`about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and
-pick `dist/firefox/manifest.json`. Temporary add-ons are removed when Firefox
+**Firefox** (140 or later): open `about:debugging#/runtime/this-firefox`,
+click **Load Temporary Add-on** and pick the `manifest.json` in the same
+folder. Temporary add-ons are removed when Firefox
 closes; a permanent install comes with the addons.mozilla.org listing.
 
 ## Connect your calendar
@@ -103,7 +103,7 @@ included unmodified in `lib/vendor/`.
 npm install
 npx playwright test             # Chrome end-to-end tests, about 2 minutes
 npm run test:firefox            # Firefox end-to-end test, about 1 minute
-npm run build:firefox           # Firefox package in dist/
+npm run package                 # one zip for both stores, in dist/
 node scripts/demo/make-demo.mjs # rebuilds the GIF and screenshots in docs/
 ```
 

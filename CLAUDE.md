@@ -6,9 +6,10 @@ before it starts. Read `ARCHITECTURE.md` first.
 ## Commands
 
 - End-to-end tests: `npx playwright test` (Chrome, about 2 minutes) and
-  `npm run test:firefox` (Firefox, about 1 minute; lints and packs first).
-- Firefox package: `npm run build:firefox` → `dist/open_sesame-<version>.zip`.
-- Chrome package: `./scripts/package.sh` → `dist/open-sesame-<version>.zip`.
+  `npm run test:firefox` (Firefox, about 1 minute; packages first and installs
+  that same zip).
+- Package for both stores: `npm run package` → `dist/open-sesame-<version>.zip`
+  (needs a Node older than 25 on PATH for Mozilla's linter, or `LINT_NODE`).
 - README images: `node scripts/demo/make-demo.mjs` (needs `ffmpeg`).
 - Try it: `chrome://extensions` → reload "Open Sesame".
 
