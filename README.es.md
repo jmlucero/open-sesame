@@ -5,7 +5,7 @@
 <h1 align="center">Ábrete Sésamo</h1>
 
 <p align="center">
-  Una extensión de Chrome que abre tu Google Meet un minuto antes de cada reunión.<br />
+  Una extensión de Chrome y Firefox que abre tu Google Meet un minuto antes de cada reunión.<br />
   Sin iniciar sesión, sin proyectos en Google Cloud, sin mandar nada a ningún lado.
 </p>
 
@@ -49,6 +49,12 @@ Todavía no está en la Chrome Web Store, así que se instala desde esta carpeta
 4. Fijala: tocá la pieza de rompecabezas al lado de la barra de direcciones y
    el alfiler al lado de Ábrete Sésamo. Su ícono es un reloj blanco sobre un
    cuadrado azul.
+
+**Firefox** (140 o posterior): corré `npm run build:firefox`, abrí
+`about:debugging#/runtime/this-firefox`, tocá **Cargar complemento temporal**
+y elegí `dist/firefox/manifest.json`. Los complementos temporales se borran al
+cerrar Firefox; la instalación permanente llega con la ficha en
+addons.mozilla.org.
 
 ## Conectar tu calendario
 

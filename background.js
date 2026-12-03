@@ -224,7 +224,7 @@ async function openLinks(entry, s) {
   }
   if (s.notify) {
     try {
-      chrome.notifications.create({
+      await chrome.notifications.create({
         type: 'basic',
         iconUrl: 'icons/icon128.png',
         title: t('notifyTitle'),

@@ -1,7 +1,7 @@
 # Architecture
 
-Open Sesame is a Manifest V3 Chrome extension in plain JavaScript (no build
-step). It opens the video call of each Google Calendar meeting a minute before
+Open Sesame is a Manifest V3 extension for Chrome and Firefox in plain
+JavaScript (no build step for Chrome). It opens the video call of each Google Calendar meeting a minute before
 it starts.
 
 ## Components
@@ -38,16 +38,27 @@ the iCal feed.
 In the user's own Chrome, loaded as an unpacked extension. Nothing runs
 anywhere else. Alarms only fire while Chrome is running.
 
+## Chrome and Firefox
+
+One codebase. `manifest.json` is Chrome's and stays untouched;
+`scripts/build-firefox.mjs` copies the extension to `dist/firefox/` with a
+Firefox manifest: an event page (`background.scripts`) instead of a service
+worker, the add-on id `open-sesame@jmlucero.github.io`, minimum Firefox 140
+(142 on Android) and the `data_collection_permissions: none` declaration that
+addons.mozilla.org requires for new extensions.
+
 ## Shipping a change
 
 Edit, then reload the extension in `chrome://extensions`. Run
-`npx playwright test` before committing; rebuild the README images with
+`npx playwright test` and `npm run test:firefox` before committing; rebuild the README images with
 `node scripts/demo/make-demo.mjs` when the UI changes.
 
 ## Dependencies
 
 - ical.js 2.2.1 (MPL-2.0), vendored unmodified in `lib/vendor/`.
-- Tests and demo: `@playwright/test` 1.65.2, and `ffmpeg` for the GIF.
+- Tests and demo: `@playwright/test` 1.65.2 (Chrome), `selenium-webdriver`
+  4.54.0 (Firefox; Selenium Manager downloads Firefox and geckodriver),
+  `web-ext` 10.9.0 (Mozilla's linter and packager), and `ffmpeg` for the GIF.
 
 ## Decisions
 
@@ -58,3 +69,6 @@ Edit, then reload the extension in `chrome://extensions`. Run
   per meeting.
 - 2026-12-02: English and Spanish UI through Chrome's `_locales`, English as
   the default.
+- 2026-12-03: Firefox build from the same code. Firefox blocks automation from
+  navigating to extension pages, so its test opens them from the browser's
+  privileged side (geckodriver `--allow-system-access`).

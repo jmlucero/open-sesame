@@ -3,9 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:firefox": "npm run build:firefox && node tests/firefox.mjs",
+    "build:firefox": "node scripts/build-firefox.mjs && web-ext lint --source-dir dist/firefox && web-ext build --source-dir dist/firefox --artifacts-dir dist --overwrite-dest"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "selenium-webdriver": "4.54.0",
+    "web-ext": "10.9.0"
   }
 }

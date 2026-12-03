@@ -5,7 +5,7 @@
 <h1 align="center">Open Sesame</h1>
 
 <p align="center">
-  A Chrome extension that opens your Google Meet one minute before every meeting.<br />
+  A Chrome and Firefox extension that opens your Google Meet one minute before every meeting.<br />
   No sign-in, no Google Cloud project, nothing sent anywhere.
 </p>
 
@@ -47,6 +47,11 @@ folder:
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Pin it: click the puzzle piece next to the address bar, then the pin next to
    Open Sesame. Its icon is a white clock on a blue square.
+
+**Firefox** (140 or later): run `npm run build:firefox`, then open
+`about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and
+pick `dist/firefox/manifest.json`. Temporary add-ons are removed when Firefox
+closes; a permanent install comes with the addons.mozilla.org listing.
 
 ## Connect your calendar
 
@@ -96,7 +101,9 @@ included unmodified in `lib/vendor/`.
 
 ```
 npm install
-npx playwright test             # end-to-end tests, about 2 minutes
+npx playwright test             # Chrome end-to-end tests, about 2 minutes
+npm run test:firefox            # Firefox end-to-end test, about 1 minute
+npm run build:firefox           # Firefox package in dist/
 node scripts/demo/make-demo.mjs # rebuilds the GIF and screenshots in docs/
 ```
 
