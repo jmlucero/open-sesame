@@ -27,6 +27,14 @@ function renderStatus(state) {
   const status = $('status');
   status.classList.remove('error', 'idle');
   $('error').hidden = true;
+  $('setup').hidden = true;
+
+  if (state.needsSetup) {
+    status.classList.add('idle');
+    $('status-text').textContent = t('statusSetup');
+    $('setup').hidden = false;
+    return;
+  }
 
   if (state.lastError) {
     status.classList.add('error');
@@ -53,7 +61,7 @@ function render(state, settings) {
   const later = $('later');
   later.replaceChildren();
   $('next').hidden = scheduled.length === 0;
-  $('empty').hidden = scheduled.length > 0 || !!state.lastError;
+  $('empty').hidden = scheduled.length > 0 || !!state.lastError || !!state.needsSetup;
   $('empty').textContent = t('emptyList', settings.lookaheadHours);
   if (scheduled.length === 0) return;
 
@@ -118,6 +126,7 @@ $('refresh').addEventListener('click', async () => {
 const openOptions = () => chrome.runtime.openOptionsPage();
 $('options').addEventListener('click', openOptions);
 $('fix').addEventListener('click', openOptions);
+$('setup-btn').addEventListener('click', openOptions);
 
 chrome.storage.onChanged.addListener((_c, area) => {
   if (area === 'local') load();

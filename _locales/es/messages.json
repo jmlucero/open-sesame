@@ -158,9 +158,6 @@
   "saved": {
     "message": "Cambios guardados"
   },
-  "errMissing": {
-    "message": "Falta la dirección del calendario. Abrí Configuración y pegá la \"Dirección secreta en formato iCal\" de Google Calendar."
-  },
   "errFetch": {
     "message": "No se pudo leer el calendario: $1"
   },
@@ -175,5 +172,14 @@
   },
   "notifyTitle": {
     "message": "Empieza tu reunión"
+  },
+  "setupTitle": {
+    "message": "Conectá tu calendario para empezar"
+  },
+  "setupDetail": {
+    "message": "Pegá en la configuración la dirección secreta iCal de tu Google Calendar. Lleva un minuto."
+  },
+  "statusSetup": {
+    "message": "Todavía sin conectar"
   }
 }

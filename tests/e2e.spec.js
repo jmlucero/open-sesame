@@ -232,6 +232,18 @@ test('reads a real calendar.google.com feed and reports bad addresses', async ()
   let [sw] = context.serviceWorkers();
   if (!sw) sw = await context.waitForEvent('serviceworker');
   const extId = new URL(sw.url()).host;
+  // Fresh install: the settings open by themselves, and the popup invites
+  // to connect a calendar instead of showing an error.
+  await expect.poll(() => context.pages().some((p) => p.url().endsWith('/options.html')), { timeout: 10000 }).toBe(true);
+  const fresh = await context.newPage();
+  await fresh.goto(`chrome-extension://${extId}/popup.html`);
+  await expect(fresh.locator('#setup')).toBeVisible();
+  await expect(fresh.locator('#setup .setup-title')).toHaveText('Connect your calendar to start');
+  await expect(fresh.locator('#error')).toBeHidden();
+  await expect(fresh.locator('#status')).not.toHaveClass(/error/);
+  await fresh.screenshot({ path: 'test-results/popup-setup.png' });
+  await fresh.close();
+
   const options = await context.newPage();
   await options.goto(`chrome-extension://${extId}/options.html`);
   await options.fill('#icsUrls',

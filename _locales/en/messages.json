@@ -158,9 +158,6 @@
   "saved": {
     "message": "Changes saved"
   },
-  "errMissing": {
-    "message": "The calendar address is missing. Open Settings and paste your Google Calendar's \"Secret address in iCal format\"."
-  },
   "errFetch": {
     "message": "Couldn't read the calendar: $1"
   },
@@ -175,5 +172,14 @@
   },
   "notifyTitle": {
     "message": "Your meeting is starting"
+  },
+  "setupTitle": {
+    "message": "Connect your calendar to start"
+  },
+  "setupDetail": {
+    "message": "Paste your Google Calendar's secret iCal address in the settings. It takes a minute."
+  },
+  "statusSetup": {
+    "message": "Not connected yet"
   }
 }

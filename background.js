@@ -24,7 +24,11 @@ function serial(fn) {
 
 // --- lifecycle -------------------------------------------------------------
 
-chrome.runtime.onInstalled.addListener(() => serial(init));
+chrome.runtime.onInstalled.addListener((details) => {
+  serial(init);
+  // First install: open the settings so the calendar can be connected.
+  if (details.reason === 'install') chrome.runtime.openOptionsPage();
+});
 chrome.runtime.onStartup.addListener(() => serial(init));
 
 async function init() {
@@ -112,10 +116,9 @@ async function sync() {
   let events = [];
   let skipped = 0;
   let error = '';
+  const needsSetup = icsUrlList(s).length === 0; // not an error: nothing connected yet
   try {
-    if (icsUrlList(s).length === 0) {
-      error = t('errMissing');
-    } else {
+    if (!needsSetup) {
       ({ events, skipped } = await getEvents(s, windowStart, windowEnd));
     }
   } catch (e) {
@@ -162,7 +165,7 @@ async function sync() {
     delete pending[id];
   }
 
-  const state = { pending, scheduled: toScheduled(pending), opened, skipped, lastSync: now, lastError: error };
+  const state = { pending, scheduled: toScheduled(pending), opened, skipped, needsSetup, lastSync: now, lastError: error };
   await chrome.storage.local.set(state);
   await updateBadge(state.scheduled.length);
   return state;
