@@ -38,20 +38,26 @@ front.
 
 ## Install
 
-Open Sesame isn't in the Chrome Web Store yet, so it's installed from this
-folder:
+**Chrome:** [install Open Sesame from the Chrome Web Store](https://chromewebstore.google.com/detail/jindobagogpllamdjchbkhbhfkpjcodd), then pin it:
+click the puzzle piece next to the address bar, then the pin next to Open
+Sesame. Its icon is a white clock on a blue square. The settings open by
+themselves after installing.
+
+**Firefox** (140 or later): the addons.mozilla.org listing is waiting for
+Mozilla's review. Until then you can try it: download this repository
+(**Code → Download ZIP**), unzip it, open `about:debugging#/runtime/this-firefox`,
+click **Load Temporary Add-on** and pick the `manifest.json` in that folder.
+Temporary add-ons are removed when Firefox closes.
+
+<details>
+<summary>Install from source in Chrome</summary>
 
 1. Download this repository (**Code → Download ZIP**) and unzip it, or clone it.
 2. In Chrome, go to `chrome://extensions` and turn on **Developer mode**
    (top right).
 3. Click **Load unpacked** and choose the unzipped folder.
-4. Pin it: click the puzzle piece next to the address bar, then the pin next to
-   Open Sesame. Its icon is a white clock on a blue square.
 
-**Firefox** (140 or later): open `about:debugging#/runtime/this-firefox`,
-click **Load Temporary Add-on** and pick the `manifest.json` in the same
-folder. Temporary add-ons are removed when Firefox
-closes; a permanent install comes with the addons.mozilla.org listing.
+</details>
 
 ## Connect your calendar
 

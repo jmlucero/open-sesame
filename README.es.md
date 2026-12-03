@@ -40,21 +40,27 @@ pestaña nueva y trae Chrome al frente.
 
 ## Instalar
 
-Todavía no está en la Chrome Web Store, así que se instala desde esta carpeta:
+**Chrome:** [instalá Ábrete Sésamo desde la Chrome Web Store](https://chromewebstore.google.com/detail/jindobagogpllamdjchbkhbhfkpjcodd) y fijala:
+tocá la pieza de rompecabezas al lado de la barra de direcciones y el alfiler al
+lado de Ábrete Sésamo. Su ícono es un reloj blanco sobre un cuadrado azul. Al
+instalarla se abre sola la configuración.
+
+**Firefox** (140 o posterior): la ficha en addons.mozilla.org está esperando la
+revisión de Mozilla. Mientras tanto se puede probar: bajá este repositorio
+(**Code → Download ZIP**), descomprimilo, abrí
+`about:debugging#/runtime/this-firefox`, tocá **Cargar complemento temporal** y
+elegí el `manifest.json` de esa carpeta. Los complementos temporales se borran al
+cerrar Firefox.
+
+<details>
+<summary>Instalar desde el código en Chrome</summary>
 
 1. Bajá este repositorio (**Code → Download ZIP**) y descomprimilo, o clonalo.
 2. En Chrome, entrá a `chrome://extensions` y prendé **Modo de desarrollador**
    (arriba a la derecha).
 3. Tocá **Cargar descomprimida** y elegí la carpeta que descomprimiste.
-4. Fijala: tocá la pieza de rompecabezas al lado de la barra de direcciones y
-   el alfiler al lado de Ábrete Sésamo. Su ícono es un reloj blanco sobre un
-   cuadrado azul.
 
-**Firefox** (140 o posterior): abrí `about:debugging#/runtime/this-firefox`,
-tocá **Cargar complemento temporal** y elegí el `manifest.json` de la misma
-carpeta. Los complementos temporales se borran al
-cerrar Firefox; la instalación permanente llega con la ficha en
-addons.mozilla.org.
+</details>
 
 ## Conectar tu calendario
 
