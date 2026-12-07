@@ -43,11 +43,7 @@ click the puzzle piece next to the address bar, then the pin next to Open
 Sesame. Its icon is a white clock on a blue square. The settings open by
 themselves after installing.
 
-**Firefox** (140 or later): the addons.mozilla.org listing is waiting for
-Mozilla's review. Until then you can try it: download this repository
-(**Code → Download ZIP**), unzip it, open `about:debugging#/runtime/this-firefox`,
-click **Load Temporary Add-on** and pick the `manifest.json` in that folder.
-Temporary add-ons are removed when Firefox closes.
+**Firefox** (140 or later): [install Open Sesame from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/open-sesame-calendar/).
 
 <details>
 <summary>Install from source in Chrome</summary>

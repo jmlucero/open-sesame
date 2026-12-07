@@ -45,12 +45,7 @@ tocá la pieza de rompecabezas al lado de la barra de direcciones y el alfiler a
 lado de Ábrete Sésamo. Su ícono es un reloj blanco sobre un cuadrado azul. Al
 instalarla se abre sola la configuración.
 
-**Firefox** (140 o posterior): la ficha en addons.mozilla.org está esperando la
-revisión de Mozilla. Mientras tanto se puede probar: bajá este repositorio
-(**Code → Download ZIP**), descomprimilo, abrí
-`about:debugging#/runtime/this-firefox`, tocá **Cargar complemento temporal** y
-elegí el `manifest.json` de esa carpeta. Los complementos temporales se borran al
-cerrar Firefox.
+**Firefox** (140 o posterior): [instalá Ábrete Sésamo desde los complementos de Firefox](https://addons.mozilla.org/firefox/addon/open-sesame-calendar/).
 
 <details>
 <summary>Instalar desde el código en Chrome</summary>
