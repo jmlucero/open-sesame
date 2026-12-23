@@ -8,7 +8,10 @@
   </head>
   <body>
     <header>
-      <h1 data-i18n="extName">Open Sesame</h1>
+      <div class="brand">
+        <img class="mark" src="icons/icon48.png" alt="" width="20" height="20" />
+        <h1 data-i18n="extName">Open Sesame</h1>
+      </div>
       <div class="tools">
         <button id="refresh" class="icon-btn" data-i18n-title="refreshTitle">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v5h-5" /></svg>
@@ -21,6 +24,7 @@
 
     <p id="status" class="status"><span class="dot"></span><span id="status-text" data-i18n="loading">Loading…</span></p>
 
+    <main>
     <div id="error" class="error-box" hidden>
       <p id="error-text"></p>
       <button id="fix" class="link-btn" data-i18n="fixSettings">Review settings</button>
@@ -41,6 +45,7 @@
     <section id="later"></section>
 
     <p id="empty" class="empty" hidden></p>
+    </main>
 
     <script type="module" src="popup.js"></script>
   </body>
