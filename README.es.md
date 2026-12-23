@@ -67,7 +67,12 @@ instalarla se abre sola la configuración.
    **Conectar calendario**. Ahí mismo te dice si funciona y cuál es la próxima
    reunión.
 
-Después no hay que hacer nada más. Tocá el ícono cuando quieras para ver qué viene.
+Después no hay que hacer nada más. Tocá el ícono cuando quieras para ver qué viene,
+y tocá una reunión para abrirla en el momento:
+
+<p align="center">
+  <img src="docs/popup.png" width="300" alt="El popup con la próxima reunión destacada y las demás agrupadas por día" />
+</p>
 
 ## Privacidad
 

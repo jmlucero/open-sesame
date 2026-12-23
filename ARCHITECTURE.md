@@ -76,3 +76,5 @@ Edit, then reload the extension in `chrome://extensions`. Run
   opens them from the browser's privileged side (geckodriver
   `--allow-system-access`). web-ext crashes on Node 25, so `package.sh` runs it
   with an older Node from PATH (or `LINT_NODE`).
+- 2026-12-23: popup redesign, and clicking a meeting opens it now through the
+  worker's own `handleOpen`, so it counts as opened and never opens twice (1.0.3).

@@ -22,7 +22,7 @@ What it does
 • Skips meetings you declined, cancelled ones and all-day events
 • Opens Meet with the Google account that owns the calendar
 • Never opens the same meeting twice
-• Shows what's coming next when you click its icon
+• Shows what's coming next when you click its icon, and opens any meeting right away with one click
 • English and Spanish
 
 Privacy
@@ -47,7 +47,7 @@ Qué hace
 • Saltea las reuniones que rechazaste, las canceladas y las de día completo
 • Abre Meet con la cuenta de Google dueña del calendario
 • Nunca abre dos veces la misma reunión
-• Al tocar su ícono, muestra qué viene
+• Al tocar su ícono, muestra qué viene, y abre cualquier reunión en el momento con un clic
 • En castellano e inglés
 
 Privacidad

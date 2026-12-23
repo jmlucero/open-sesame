@@ -69,7 +69,8 @@ themselves after installing.
   <img src="docs/settings.png" width="560" alt="The settings page confirming the calendar works and showing the next meeting" />
 </p>
 
-From then on there's nothing to do. Click the icon any time to see what's coming:
+From then on there's nothing to do. Click the icon any time to see what's coming,
+and click a meeting to open it right away:
 
 <p align="center">
   <img src="docs/popup.png" width="300" alt="The popup with the next meeting highlighted and the rest grouped by day" />

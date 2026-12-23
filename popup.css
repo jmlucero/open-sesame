@@ -348,21 +348,25 @@ main {
   border-top: 1px solid var(--line);
 }
 
+/* Clickable rows bleed 8px to each side for the hover background; the
+   divider is drawn as a background line so it stays straight and inset. */
 .row.openable {
   margin: 0 -8px;
   padding-left: 8px;
   padding-right: 8px;
+  border-top: none;
   border-radius: 8px;
+  background: linear-gradient(var(--line), var(--line)) left 8px top / calc(100% - 16px) 1px no-repeat;
   cursor: pointer;
+}
+
+.day + .row.openable,
+.row.openable:hover + .row.openable {
+  background-size: 0 0;
 }
 
 .row.openable:hover {
   background: var(--hover);
-}
-
-.row.openable:hover,
-.row.openable:hover + .row {
-  border-top-color: transparent;
 }
 
 .day + .row {
