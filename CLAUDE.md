@@ -10,6 +10,8 @@ before it starts. Read `ARCHITECTURE.md` first.
   that same zip).
 - Package for both stores: `npm run package` → `dist/open-sesame-<version>.zip`
   (needs a Node older than 25 on PATH for Mozilla's linter, or `LINT_NODE`).
+  It also rebuilds the local, untracked release checklist
+  `store/GUIA-PUBLICAR.html` from `store/listing.md`: follow it to publish.
 - README images: `node scripts/demo/make-demo.mjs` (needs `ffmpeg`).
 - Try it: `chrome://extensions` → reload "Open Sesame".
 
@@ -25,8 +27,18 @@ before it starts. Read `ARCHITECTURE.md` first.
 - Alarms only fire while the browser is running.
 - Chrome's errors page shows "'background.scripts' requires manifest version
   of 2 or lower" for the unpacked copy: expected, it's Firefox's key in the
-  shared manifest. Chrome ignores it; store installs don't show it.
+  shared manifest. Chrome ignores it; store installs don't show it. AMO's
+  validator gives the mirror warning (`service_worker` ignored): also expected.
 - Firefox: never navigate to `moz-extension://` from tests; use
   `openExtensionPage()` in `tests/firefox.mjs`.
+- Publishing: AMO can be driven from the browser tools; the Chrome Web Store
+  dashboard can't (Chrome blocks extensions there), so the owner does it by
+  hand. The Web Store reviews one version at a time.
 - An unpacked copy that was loaded before a change to `_locales` or the
   manifest shows message keys ("extName") until it's reloaded.
+
+## Current state (2026-12-23)
+
+- 1.0.3 (popup redesign, click a meeting to open it): approved on AMO, pending
+  review on the Chrome Web Store. Store screenshots and descriptions updated
+  in both.

@@ -25,4 +25,6 @@ fi
 "$LINT_NODE" ./node_modules/web-ext/bin/web-ext.js lint --source-dir dist/package --output json > dist/lint.json
 node -e "const r=JSON.parse(require('fs').readFileSync('dist/lint.json','utf8')); const w=r.warnings.filter(x=>x.code!=='BACKGROUND_SERVICE_WORKER_IGNORED'); console.log('mozilla lint: errors', r.errors.length, '| warnings', w.length); for (const x of [...r.errors, ...w]) console.log(' -', x.code, x.message); if (r.errors.length || w.length) process.exit(1)"
 (cd dist/package && zip -qr "../open-sesame-$VERSION.zip" .)
+# Local, untracked release checklist (store/make-guide.mjs), when present.
+if [ -f store/make-guide.mjs ]; then node store/make-guide.mjs; fi
 echo "$OUT"

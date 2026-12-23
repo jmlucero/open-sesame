@@ -53,7 +53,9 @@ declaration addons.mozilla.org requires). `scripts/package.sh` builds
 
 Edit, then reload the extension in `chrome://extensions`. Run
 `npx playwright test` and `npm run test:firefox` before committing; rebuild the README images with
-`node scripts/demo/make-demo.mjs` when the UI changes.
+`node scripts/demo/make-demo.mjs` when the UI changes. To release, bump the
+version in `manifest.json`, run `npm run package` and upload the zip to both
+stores (manually: neither store's API is set up).
 
 ## Dependencies
 
