@@ -23,6 +23,9 @@ before it starts. Read `ARCHITECTURE.md` first.
 - On macOS, Playwright can't switch Chromium's UI language, so check the
   Spanish UI by hand.
 - Alarms only fire while the browser is running.
+- Chrome's errors page shows "'background.scripts' requires manifest version
+  of 2 or lower" for the unpacked copy: expected, it's Firefox's key in the
+  shared manifest. Chrome ignores it; store installs don't show it.
 - Firefox: never navigate to `moz-extension://` from tests; use
   `openExtensionPage()` in `tests/firefox.mjs`.
 - An unpacked copy that was loaded before a change to `_locales` or the
