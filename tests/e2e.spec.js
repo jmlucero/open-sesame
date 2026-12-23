@@ -77,6 +77,9 @@ function buildIcs(T0, version = 1) {
     ...ev([`DTSTART:${fmtUTC(T0 + 90 * s)}Z`, `DTEND:${fmtUTC(T0 + 1800 * s)}Z`, 'UID:j@google.com',
       'SUMMARY:J two links', 'X-GOOGLE-CONFERENCE:https://meet.google.com/jjj-jjjj-jjj',
       'DESCRIPTION:Plan B: https://us02web.zoom.us/j/123456789?pwd=abc']),
+    // K: starts in 10 minutes; the test opens it by hand from the popup.
+    ...ev([`DTSTART:${fmtUTC(T0 + 600 * s)}Z`, `DTEND:${fmtUTC(T0 + 1800 * s)}Z`, 'UID:k@google.com',
+      'SUMMARY:K by hand', 'X-GOOGLE-CONFERENCE:https://meet.google.com/kkk-kkkk-kkk']),
     // H: scheduled in version 1; cancelled in version 2.
     ...ev([`DTSTART:${fmtUTC(T0 + 160 * s)}Z`, `DTEND:${fmtUTC(T0 + 1800 * s)}Z`, 'UID:h@google.com',
       'SUMMARY:H gets cancelled', 'X-GOOGLE-CONFERENCE:https://meet.google.com/hhh-hhhh-hhh',
@@ -149,6 +152,13 @@ test('opens each meeting one minute early, exactly once, and skips the ones that
   console.log('Scheduled:', titles);
   await options.screenshot({ path: 'test-results/options.png', fullPage: true });
 
+  // Clicking a meeting in the popup opens it right away (the popup closes).
+  const clicker = await context.newPage();
+  await clicker.goto(`chrome-extension://${extId}/popup.html`);
+  await clicker.locator('.row', { hasText: 'K by hand' }).click();
+  await expect.poll(() => opened.some((o) => o.code === 'kkk-kkkk-kkk'), { timeout: 10000 }).toBe(true);
+  await expect(popup.locator('.row', { hasText: 'K by hand' })).toHaveCount(0);
+
   // Stop the background worker, as Chrome does when it is idle: the alarms
   // have to wake it up.
   const cdp = await context.newCDPSession(popup);
@@ -213,6 +223,8 @@ test('opens each meeting one minute early, exactly once, and skips the ones that
   expect(count('iii-iiii-iii')).toBe(1);
   expect(at('iii-iiii-iii')).toBeGreaterThan(87);
   expect(count('hhh-hhhh-hhh')).toBe(0);
+  // Opened by hand: once, never again by its alarm or a re-read.
+  expect(count('kkk-kkkk-kkk')).toBe(1);
   // Never: declined, cancelled, all-day.
   expect(count('bbb-bbbb-bbb')).toBe(0);
   expect(count('ccc-cccc-ccc')).toBe(0);

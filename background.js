@@ -57,6 +57,14 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       .catch((e) => sendResponse({ ok: false, error: String(e) }));
     return true;
   }
+  // Clicked in the popup: open it now; it counts as opened, so the alarm
+  // won't open a second tab.
+  if (msg?.type === 'open' && msg.id) {
+    serial(() => handleOpen(msg.id, true))
+      .then(() => sendResponse({ ok: true }))
+      .catch((e) => sendResponse({ ok: false, error: String(e) }));
+    return true;
+  }
   return false;
 });
 
@@ -179,11 +187,13 @@ function toScheduled(pending) {
 
 // --- opening ---------------------------------------------------------------
 
-async function handleOpen(id) {
+async function handleOpen(id, byHand = false) {
   const { pending = {}, opened = {} } = await chrome.storage.local.get(['pending', 'opened']);
   const entry = pending[id];
   if (!entry || opened[id]) return;
-  const s = await getSettings();
+  let s = await getSettings();
+  // Opened by hand: bring the tab to the front, no notification.
+  if (byHand) s = { ...s, activateTab: true, focusWindow: false, notify: false };
   await openLinks(entry, s);
   opened[id] = Date.now();
   delete pending[id];

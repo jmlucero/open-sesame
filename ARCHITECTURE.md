@@ -21,7 +21,8 @@ it starts.
 - `lib/i18n.js` + `_locales/`: English and Spanish strings, picked by Chrome
   from the browser language.
 - `options.html/js`: settings; "Connect calendar" saves the address, runs a
-  read and reports whether it works. `popup.html/js`: upcoming openings.
+  read and reports whether it works. `popup.html/js`: upcoming openings;
+  clicking one asks the worker to open it now (it then counts as opened).
 
 ## Where the calendar comes from
 

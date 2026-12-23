@@ -23,6 +23,32 @@ function kindEl(ev) {
   return el;
 }
 
+// The meeting card and each row open the meeting when clicked.
+function makeOpenable(el, ev) {
+  el.classList.add('openable');
+  el.dataset.id = ev.id;
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.title = t('openNow');
+}
+
+async function openMeeting(id) {
+  await chrome.runtime.sendMessage({ type: 'open', id });
+  window.close();
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('.openable');
+  if (el) openMeeting(el.dataset.id);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target.closest?.('.openable');
+  if (!el) return;
+  e.preventDefault();
+  openMeeting(el.dataset.id);
+});
+
 function renderStatus(state) {
   const status = $('status');
   status.classList.remove('error', 'idle');
@@ -66,6 +92,7 @@ function render(state, settings) {
   if (scheduled.length === 0) return;
 
   const [first, ...rest] = scheduled;
+  makeOpenable($('next'), first);
   $('next-when').textContent = opensIn(first.openAt);
   $('next-title').textContent = first.title;
   const meta = $('next-meta');
@@ -85,6 +112,7 @@ function render(state, settings) {
     }
     const row = document.createElement('div');
     row.className = 'row';
+    makeOpenable(row, ev);
 
     const time = document.createElement('span');
     time.className = 'row-time';

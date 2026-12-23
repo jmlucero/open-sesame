@@ -47,6 +47,9 @@
   "reading": {
     "message": "Leyendo el calendario…"
   },
+  "openNow": {
+    "message": "Abrir ahora"
+  },
   "opensNow": {
     "message": "Se abre ahora"
   },
